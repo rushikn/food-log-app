@@ -121,7 +121,7 @@ def show_login_page():
             placeholder="Enter your password"
         )
         
-        login_button = st.button("Login", use_container_width=True, key="login_btn")
+        login_button = st.button("Login", width="stretch", key="login_btn")
         
         if login_button:
             if password_input == CORRECT_PASSWORD:
@@ -144,7 +144,7 @@ if not st.session_state.logged_in:
 # Add logout button in sidebar
 with st.sidebar:
     st.markdown("### Account")
-    logout_button = st.button("🚪 Logout", use_container_width=True, key="logout_btn")
+    logout_button = st.button("🚪 Logout", width="stretch", key="logout_btn")
     
     if logout_button:
         st.session_state.logged_in = False
@@ -301,7 +301,7 @@ def show_dashboard(worksheet):
 
     # Display table
     st.markdown("### 📋 Food Log Entries")
-    st.dataframe(filtered_df, use_container_width=True, hide_index=True)
+    st.dataframe(filtered_df, width="stretch", hide_index=True)
 
     st.divider()
 
@@ -318,7 +318,7 @@ def show_dashboard(worksheet):
             data=output.getvalue(),
             file_name=f"FoodLog_{start_date.strftime('%Y%m%d')}_{end_date.strftime('%Y%m%d')}.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -362,7 +362,7 @@ try:
 
             submitted = st.form_submit_button(
                 "💾 Save Entry",
-                use_container_width=True
+                width="stretch"
             )
 
             if submitted:
